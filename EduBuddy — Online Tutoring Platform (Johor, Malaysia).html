@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduBuddy — Knowledge Is Our Power. | Online Tutoring in Johor, Malaysia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#10153f',
+            royal: '#293fbd',
+            gold: '#f4c735',
+            cream: '#fff8e8',
+            blush: '#e9a7d3',
+            lavender: '#c8b6ff',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(16, 21, 63, 0.12)',
+            'glow': '0 0 30px rgba(244, 199, 53, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Animations & Utilities */
+    body {
+      background-color: #ffffff;
+      color: #10153f;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(16, 21, 63, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 80% 20%, rgba(41, 63, 189, 0.65) 0%, rgba(16, 21, 63, 1) 60%),
+                  linear-gradient(135deg, #10153f 0%, #1a236b 100%);
+    }
+    /* Flip Card Styles for Learning Resources */
+    .flip-card {
+      perspective: 1000px;
+      height: 220px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c8b6ff;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #293fbd;
+    }
+    .toast-enter {
+      animation: slideInRight 0.35s ease-out forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-navy selection:bg-gold selection:text-navy">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-gold text-navy text-xs sm:text-sm font-semibold py-2 px-4 text-center flex flex-wrap items-center justify-center gap-2">
+    <span class="bg-navy text-gold px-2 py-0.5 rounded-full text-[11px] uppercase tracking-wider">Academic Demo</span>
+    <span>EduBuddy Johor — Establishing online excellence since 2023 • Targeting nationwide expansion by 2027!</span>
+    <a href="#booking" class="underline hover:text-royal font-bold ml-1">Book Free 30-Min Trial &rarr;</a>
+  </div>
+
+  <!-- 1. STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 glass-nav text-white border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo SVG + Wordmark -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-amber-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-xl tracking-tight text-white">Edu<span class="text-gold">Buddy</span></span>
+            <p class="text-[10px] text-lavender font-medium tracking-wider uppercase hidden sm:block">Knowledge Is Our Power.</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium">
+          <a href="#home" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition">Home</a>
+          <a href="#about" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition">About Us</a>
+          <a href="#tutors" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition">Our Tutors</a>
+          <a href="#subjects" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition">Subjects</a>
+          <a href="#packages" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition">Packages</a>
+          <a href="#resources" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition">Resources</a>
+          <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition">Contact</a>
+
+          <!-- Portals Dropdown -->
+          <div class="relative group ml-1">
+            <button class="px-3 py-2 rounded-lg bg-royal/60 hover:bg-royal text-white flex items-center gap-1.5 border border-white/15 transition">
+              <i class="fa-solid fa-layer-group text-gold text-xs"></i>
+              <span>Portals</span>
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+            <div class="absolute right-0 mt-2 w-52 bg-white text-navy rounded-xl shadow-2xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <button onclick="switchPortalAndScroll('student')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-cream flex items-center gap-3">
+                <i class="fa-solid fa-user-graduate text-royal w-4"></i> Student Portal
+              </button>
+              <button onclick="switchPortalAndScroll('parent')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-cream flex items-center gap-3">
+                <i class="fa-solid fa-people-roof text-blush w-4"></i> Parent Portal
+              </button>
+              <button onclick="switchPortalAndScroll('tutor')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-cream flex items-center gap-3">
+                <i class="fa-solid fa-chalkboard-user text-amber-500 w-4"></i> Tutor Workspace
+              </button>
+              <button onclick="switchPortalAndScroll('admin')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-cream flex items-center gap-3">
+                <i class="fa-solid fa-shield-halved text-navy w-4"></i> Admin Dashboard
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Auth Buttons & Mobile Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openAuthModal('signin')" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg text-sm font-semibold text-white hover:text-gold transition">
+            Sign In
+          </button>
+          <button onclick="openAuthModal('register')" class="hidden sm:inline-flex px-4 py-2 rounded-xl text-sm font-bold bg-gold text-navy hover:bg-amber-300 shadow-md transition">
+            Register
+          </button>
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Toggle menu" class="lg:hidden p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-white/10 font-medium">Home</a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-white/10 font-medium">About Us</a>
+      <a href="#tutors" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-white/10 font-medium">Our Tutors</a>
+      <a href="#subjects" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-white/10 font-medium">Subjects</a>
+      <a href="#packages" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-white/10 font-medium">Packages</a>
+      <a href="#resources" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-white/10 font-medium">Resources</a>
+      <a href="#portals" class="mobile-link block px-3 py-2.5 rounded-lg bg-royal/40 text-gold font-medium">Interactive Portals Suite</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-white/10 font-medium">Contact</a>
+      <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+        <button onclick="openAuthModal('signin')" class="py-2.5 rounded-xl border border-white/30 text-sm font-semibold">Sign In</button>
+        <button onclick="openAuthModal('register')" class="py-2.5 rounded-xl bg-gold text-navy text-sm font-bold">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HOMEPAGE: HERO SECTION -->
+    <section id="home" class="hero-gradient text-white relative overflow-hidden">
+      <!-- Decorative Blobs -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blush/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-lavender/15 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-medium text-cream">
+              <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+              <span>Est. 2023 in Johor, Malaysia • Dream It. Learn It. Achieve It.</span>
+            </div>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight">
+              Your Learning Journey <span class="text-gold">Starts Here.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+              Affordable, flexible, and personalised online tutoring for Malaysian students from Primary (Year 1) to STPM & MUET. Learn live with dedicated tutors via Google Meet, track progress in real time, and achieve your academic goals.
+            </p>
+            <div class="flex flex-wrap gap-3.5 pt-2">
+              <a href="#tutors" class="px-6 py-3.5 rounded-xl bg-gold text-navy font-bold text-sm sm:text-base shadow-glow hover:bg-amber-300 transition flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i> Explore Our Tutors
+              </a>
+              <a href="#booking" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                <i class="fa-regular fa-calendar-check text-gold"></i> Book a Free Trial
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 pt-4 text-xs sm:text-sm text-slate-300">
+              <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold"></i> Free 30-Min Trial Class</span>
+              <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold"></i> Google Meet & Zoom</span>
+              <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold"></i> Parent Progress Portal</span>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 bg-royal/40 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                alt="Students learning online together"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/800x600/293fbd/ffffff?text=EduBuddy+Online+Learning'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm text-navy rounded-2xl p-4 shadow-lg flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-cream flex items-center justify-center text-royal text-xl shrink-0">
+                  <i class="fa-solid fa-video"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-sm">Interactive Live Sessions</p>
+                  <p class="text-xs text-slate-600">1-to-1 & Small Group (3–5 students) • Notes Included</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS & SERVICE BENEFITS STRIP -->
+    <section class="bg-cream border-b border-amber-200/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-100">
+            <p class="font-display font-extrabold text-3xl text-royal">8+</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Featured Subject Tutors</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-100">
+            <p class="font-display font-extrabold text-3xl text-navy">35+</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Subjects (Y1 to STPM)</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-100">
+            <p class="font-display font-extrabold text-3xl text-royal">100%</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Online & Flexible Schedule</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-100">
+            <p class="font-display font-extrabold text-3xl text-amber-500">2027</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Nationwide Expansion Goal</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT EDUBUDDY & HISTORY TIMELINE -->
+    <section id="about" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block px-3 py-1 rounded-full bg-lavender/40 text-royal text-xs font-bold uppercase tracking-wider mb-3">About EduBuddy</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Empowering Students Across Johor & Beyond</h2>
+          <p class="text-slate-600 mt-3 leading-relaxed">
+            Founded in Johor, Malaysia in 2023, EduBuddy bridges the gap between quality education and everyday affordability. Our slogan <strong class="text-navy">"Knowledge Is Our Power."</strong> reflects our commitment to building confident, independent learners.
+          </p>
+        </div>
+
+        <!-- Vision & Mission Cards -->
+        <div class="grid md:grid-cols-2 gap-6 mb-12">
+          <div class="bg-navy text-white rounded-3xl p-8 relative overflow-hidden shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-gold/20 text-gold flex items-center justify-center text-2xl mb-5">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-3">Our Vision</h3>
+            <p class="text-slate-200 leading-relaxed">
+              To become Malaysia’s most trusted, accessible, and student-centred online tutoring platform — expanding nationwide by 2027 so every learner can thrive regardless of location.
+            </p>
+          </div>
+          <div class="bg-cream border border-amber-200/80 text-navy rounded-3xl p-8 shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-royal/10 text-royal flex items-center justify-center text-2xl mb-5">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-3">Our Mission</h3>
+            <p class="text-slate-700 leading-relaxed">
+              To deliver engaging, syllabus-aligned online lessons supported by digital learning passports, parent progress tracking, and passionate tutors who personalise every learning journey.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Core Values -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-royal/40 transition">
+            <div class="w-10 h-10 rounded-xl bg-royal text-white flex items-center justify-center mb-4"><i class="fa-solid fa-door-open"></i></div>
+            <h4 class="font-bold text-lg text-navy">Accessibility</h4>
+            <p class="text-sm text-slate-600 mt-1.5">Affordable packages and flexible online classes accessible from anywhere in Malaysia.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blush/60 transition">
+            <div class="w-10 h-10 rounded-xl bg-blush text-navy flex items-center justify-center mb-4"><i class="fa-solid fa-fingerprint"></i></div>
+            <h4 class="font-bold text-lg text-navy">Personalisation</h4>
+            <p class="text-sm text-slate-600 mt-1.5">Lessons tailored to each student’s pace, strengths, and exam targets.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-lavender transition">
+            <div class="w-10 h-10 rounded-xl bg-lavender text-navy flex items-center justify-center mb-4"><i class="fa-solid fa-handshake-angle"></i></div>
+            <h4 class="font-bold text-lg text-navy">Responsibility</h4>
+            <p class="text-sm text-slate-600 mt-1.5">Transparent progress reports, attendance tracking, and dedicated tutor mentorship.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-gold transition">
+            <div class="w-10 h-10 rounded-xl bg-gold text-navy flex items-center justify-center mb-4"><i class="fa-solid fa-chart-line"></i></div>
+            <h4 class="font-bold text-lg text-navy">Progress</h4>
+            <p class="text-sm text-slate-600 mt-1.5">Continuous improvement measured through quizzes, feedback, and Learning Passports.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Company History Timeline -->
+        <div class="bg-cream rounded-3xl p-6 sm:p-10 border border-amber-200/70">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-navy">Our Journey Timeline</h3>
+              <p class="text-sm text-slate-600 mt-1">Click any year to explore key milestones from concept to nationwide vision.</p>
+            </div>
+            <span class="text-xs font-semibold bg-white px-3 py-1.5 rounded-full border border-amber-200 text-navy w-fit">2020 — 2027 Roadmap</span>
+          </div>
+          <div id="timeline-buttons" class="flex flex-wrap gap-2 mb-6">
+            <!-- Populated by JS -->
+          </div>
+          <div id="timeline-detail" class="bg-white rounded-2xl p-6 shadow-sm border border-amber-100 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR TUTORS (8 UNIQUE PROFILES) -->
+    <section id="tutors" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-royal/10 text-royal text-xs font-bold uppercase tracking-wider mb-2">Meet Our Educators</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Our 8 Featured Tutors</h2>
+            <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+              Dedicated subject specialists across Primary, Secondary, and STPM/MUET levels.
+            </p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs px-3.5 py-2 rounded-xl max-w-sm">
+            <i class="fa-solid fa-circle-info mr-1"></i> <strong>Demo Disclaimer:</strong> Fictional sample tutor profiles created for academic presentation purposes.
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 mb-8 grid sm:grid-cols-3 gap-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="tutor-search" type="text" placeholder="Search tutor name or subject..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal" />
+          </div>
+          <select id="tutor-subject-filter" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-royal">
+            <option value="all">All Subjects</option>
+            <option value="Bahasa Melayu">Bahasa Melayu</option>
+            <option value="English">English / MUET</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Biology">Biology</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="General">Primary General</option>
+          </select>
+          <select id="tutor-level-filter" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-royal">
+            <option value="all">All Education Levels</option>
+            <option value="Primary">Primary (Year 1–6)</option>
+            <option value="Lower Secondary">Lower Secondary (Form 1–3)</option>
+            <option value="Upper Secondary">Upper Secondary (Form 4–5)</option>
+            <option value="STPM">STPM / Form 6</option>
+          </select>
+        </div>
+
+        <!-- Tutors Grid -->
+        <div id="tutors-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <p id="tutors-empty" class="hidden text-center text-slate-500 py-10">No tutors match your current search or filter criteria.</p>
+      </div>
+    </section>
+
+    <!-- 5. SUBJECTS & LEARNING LEVELS -->
+    <section id="subjects" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-blush/30 text-navy text-xs font-bold uppercase tracking-wider mb-2">Curriculum Coverage</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Subjects & Learning Levels</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Aligned with the Malaysian school syllabus (KSSR, KSSM, SPM, and STPM). Click any subject to pre-select it in our booking wizard.</p>
+        </div>
+
+        <!-- Level Tabs -->
+        <div id="subject-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+          <button data-level="Primary" class="subject-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-navy text-gold shadow-md transition">Primary (Year 1–6)</button>
+          <button data-level="Lower Secondary" class="subject-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-navy hover:bg-slate-200 transition">Lower Secondary (Form 1–3)</button>
+          <button data-level="Upper Secondary" class="subject-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-navy hover:bg-slate-200 transition">Upper Secondary (Form 4–5)</button>
+          <button data-level="STPM / Form 6" class="subject-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-navy hover:bg-slate-200 transition">STPM / Form 6</button>
+        </div>
+
+        <!-- Subject Cards Container -->
+        <div id="subjects-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <p class="text-center text-xs text-slate-500 bg-cream border border-amber-200/70 rounded-xl py-3 px-4 max-w-2xl mx-auto">
+          <i class="fa-solid fa-circle-info text-amber-600 mr-1"></i>
+          Note: Actual subject availability depends on qualified tutor recruitment and confirmed weekly schedules.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. PRICING & PACKAGES -->
+    <section id="packages" class="py-16 sm:py-20 bg-navy text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold uppercase tracking-wider mb-2">Proposed Demonstration Pricing</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl">Flexible Monthly Packages</h2>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base">Transparent pricing in RM/month designed for Malaysian families. All prices shown are proposed demonstration rates.</p>
+        </div>
+
+        <!-- 3 Pricing Cards -->
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8 mb-12 items-stretch">
+          <!-- Basic -->
+          <div class="bg-white text-navy rounded-3xl p-7 shadow-xl flex flex-col">
+            <h3 class="font-display font-bold text-xl">Basic</h3>
+            <p class="text-xs text-slate-500 mt-1">Ideal for focused single-subject revision</p>
+            <div class="mt-5 mb-6">
+              <span class="text-4xl font-display font-extrabold">RM 180</span>
+              <span class="text-slate-500 text-sm">/month</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> 4 live classes / month (60 mins each)</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> Small group (3–5 students)</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> Digital PDF notes & practice sheets</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> Monthly summary progress report</li>
+            </ul>
+            <button onclick="selectPackageAndScroll('Basic')" class="w-full py-3 rounded-xl border-2 border-navy text-navy font-bold hover:bg-navy hover:text-white transition">
+              Select Basic Package
+            </button>
+          </div>
+
+          <!-- Standard (Recommended) -->
+          <div class="bg-gradient-to-b from-royal to-navy text-white rounded-3xl p-7 shadow-2xl border-2 border-gold flex flex-col relative transform md:-translate-y-2">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-navy text-xs font-extrabold px-4 py-1 rounded-full uppercase tracking-wider shadow">
+              Recommended
+            </span>
+            <h3 class="font-display font-bold text-xl">Standard</h3>
+            <p class="text-xs text-blue-100 mt-1">Balanced support for consistent improvement</p>
+            <div class="mt-5 mb-6">
+              <span class="text-4xl font-display font-extrabold text-gold">RM 320</span>
+              <span class="text-blue-200 text-sm">/month</span>
+            </div>
+            <ul class="space-y-3 text-sm text-blue-50 mb-8 flex-1">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold mt-1"></i> 8 live classes / month (60 mins each)</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold mt-1"></i> 1-to-1 or Small Group choice</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold mt-1"></i> Full notes, revision quizzes & flashcards</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold mt-1"></i> Learning Passport & Parent Portal access</li>
+            </ul>
+            <button onclick="selectPackageAndScroll('Standard')" class="w-full py-3 rounded-xl bg-gold text-navy font-extrabold hover:bg-amber-300 shadow-glow transition">
+              Select Standard Package
+            </button>
+          </div>
+
+          <!-- Premium -->
+          <div class="bg-white text-navy rounded-3xl p-7 shadow-xl flex flex-col">
+            <h3 class="font-display font-bold text-xl">Premium</h3>
+            <p class="text-xs text-slate-500 mt-1">Intensive exam prep & personalised coaching</p>
+            <div class="mt-5 mb-6">
+              <span class="text-4xl font-display font-extrabold">RM 520</span>
+              <span class="text-slate-500 text-sm">/month</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> 12 live classes / month (90 mins each)</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> Priority 1-to-1 coaching</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> Past-year exam workshops & mock marking</li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-royal mt-1"></i> Bi-weekly tutor-parent consultations</li>
+            </ul>
+            <button onclick="selectPackageAndScroll('Premium')" class="w-full py-3 rounded-xl border-2 border-navy text-navy font-bold hover:bg-navy hover:text-white transition">
+              Select Premium Package
+            </button>
+          </div>
+        </div>
+
+        <!-- Promotions Cards -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-10">
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <h4 class="font-bold text-sm text-gold">Early Bird Discount</h4>
+              <p class="text-xs text-slate-200 mt-1">Save 10% on your first month when registering 2 weeks before a new school term.</p>
+            </div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-blush/20 text-blush flex items-center justify-center shrink-0"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <h4 class="font-bold text-sm text-blush">Group Registration Discount</h4>
+              <p class="text-xs text-slate-200 mt-1">Enrol with 2 or more friends in the same subject for RM 30 off per student.</p>
+            </div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-lavender/20 text-lavender flex items-center justify-center shrink-0"><i class="fa-solid fa-layer-group"></i></div>
+            <div>
+              <h4 class="font-bold text-sm text-lavender">Multi-Subject Discount</h4>
+              <p class="text-xs text-slate-200 mt-1">Take 2 or more subjects and enjoy 15% off every additional subject enrolled.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="bg-white text-navy rounded-3xl overflow-hidden shadow-xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-cream border-b border-amber-200">
+                <tr>
+                  <th class="p-4 font-bold">Feature Comparison</th>
+                  <th class="p-4 font-bold text-center">Basic</th>
+                  <th class="p-4 font-bold text-center text-royal">Standard</th>
+                  <th class="p-4 font-bold text-center">Premium</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="p-4 font-medium">Classes per Month</td>
+                  <td class="p-4 text-center">4 classes</td>
+                  <td class="p-4 text-center font-semibold text-royal">8 classes</td>
+                  <td class="p-4 text-center">12 classes</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium">Class Duration</td>
+                  <td class="p-4 text-center">60 mins</td>
+                  <td class="p-4 text-center font-semibold text-royal">60 mins</td>
+                  <td class="p-4 text-center">90 mins</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium">Learning Format</td>
+                  <td class="p-4 text-center">Small Group</td>
+                  <td class="p-4 text-center font-semibold text-royal">1-to-1 / Group</td>
+                  <td class="p-4 text-center">Priority 1-to-1</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium">Learning Passport & Portals</td>
+                  <td class="p-4 text-center"><i class="fa-solid fa-check text-emerald-500"></i></td>
+                  <td class="p-4 text-center"><i class="fa-solid fa-check text-emerald-500"></i></td>
+                  <td class="p-4 text-center"><i class="fa-solid fa-check text-emerald-500"></i></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE 9-STEP BOOKING SYSTEM -->
+    <section id="booking" class="py-16 sm:py-20 bg-cream border-y border-amber-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold uppercase tracking-wider mb-2">Interactive Demo Booking</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Book a Class in 9 Simple Steps</h2>
+          <p class="text-slate-600 mt-2 text-sm">
+            Primary platform: <strong class="text-navy">Google Meet</strong> (Zoom available as agreed alternative).
+            <span class="block text-xs text-amber-800 mt-1">Simulated front-end demo booking — no real payments, calendars, or external links are connected.</span>
+          </p>
+        </div>
+
+        <!-- Wizard Card -->
+        <div class="bg-white rounded-3xl shadow-soft border border-amber-100 p-6 sm:p-8">
+          <!-- Progress Stepper -->
+          <div class="flex items-center justify-between overflow-x-auto pb-4 mb-6 gap-1" id="booking-stepper">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Step Content Container -->
+          <div id="booking-step-content" class="min-h-[260px]">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div id="booking-nav" class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+            <button id="booking-prev" onclick="changeBookingStep(-1)" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition disabled:opacity-40">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i> Back
+            </button>
+            <span id="booking-step-label" class="text-xs font-semibold text-slate-500">Step 1 of 9</span>
+            <button id="booking-next" onclick="changeBookingStep(1)" class="px-6 py-2.5 rounded-xl bg-royal text-white font-bold text-sm hover:bg-navy shadow transition">
+              Next <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INTERACTIVE PORTALS SUITE -->
+    <section id="portals" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-lavender/40 text-royal text-xs font-bold uppercase tracking-wider mb-2">Live Interactive Workspace</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">EduBuddy Portals Suite</h2>
+            <p class="text-slate-600 mt-1 text-sm sm:text-base">Switch between Student, Parent, Tutor, and Admin portals to experience the complete ecosystem.</p>
+          </div>
+          <span class="text-xs bg-white border border-slate-200 px-3 py-1.5 rounded-full text-slate-600 font-medium">
+            <i class="fa-solid fa-flask text-royal mr-1"></i> Interactive Demonstration Data
+          </span>
+        </div>
+
+        <!-- Portal Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button data-portal="student" class="portal-tab px-5 py-3 rounded-xl font-bold text-sm bg-navy text-gold shadow flex items-center gap-2 transition">
+            <i class="fa-solid fa-user-graduate"></i> Student Portal
+          </button>
+          <button data-portal="parent" class="portal-tab px-5 py-3 rounded-xl font-semibold text-sm bg-white text-navy border border-slate-200 hover:bg-cream flex items-center gap-2 transition">
+            <i class="fa-solid fa-people-roof"></i> Parent Portal
+          </button>
+          <button data-portal="tutor" class="portal-tab px-5 py-3 rounded-xl font-semibold text-sm bg-white text-navy border border-slate-200 hover:bg-cream flex items-center gap-2 transition">
+            <i class="fa-solid fa-chalkboard-user"></i> Tutor Workspace
+          </button>
+          <button data-portal="admin" class="portal-tab px-5 py-3 rounded-xl font-semibold text-sm bg-white text-navy border border-slate-200 hover:bg-cream flex items-center gap-2 transition">
+            <i class="fa-solid fa-shield-halved"></i> Admin Dashboard
+          </button>
+        </div>
+
+        <!-- Portal Panel Container -->
+        <div id="portal-view" class="bg-white rounded-3xl shadow-soft border border-slate-200/80 p-5 sm:p-8 min-h-[420px]">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LEARNING RESOURCES -->
+    <section id="resources" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/25 text-navy text-xs font-bold uppercase tracking-wider mb-2">Study Hub</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy">Learning Resources & Flashcards</h2>
+            <p class="text-slate-600 mt-1 text-sm">Browse demo notes, flip interactive flashcards, and customise your weekly study planner.</p>
+          </div>
+          <span class="text-xs bg-amber-50 border border-amber-200 text-amber-900 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-download mr-1"></i> Downloads are labelled as preview/demo items.
+          </span>
+        </div>
+
+        <!-- Interactive Flashcards -->
+        <div class="mb-14">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-xl text-navy"><i class="fa-solid fa-clone text-royal mr-2"></i>Interactive Flip-Card Flashcards</h3>
+            <span class="text-xs text-slate-500">Click any card to flip</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front bg-navy text-white shadow-md">
+                  <span class="text-[11px] uppercase tracking-wider text-gold font-bold mb-2">Physics • Form 4</span>
+                  <p class="font-bold text-lg">Newton's Second Law</p>
+                  <span class="text-xs text-slate-300 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Tap to reveal</span>
+                </div>
+                <div class="flip-card-back bg-gold text-navy shadow-md">
+                  <p class="font-extrabold text-2xl mb-1">F = ma</p>
+                  <p class="text-xs font-medium">Force equals mass multiplied by acceleration (SI unit: Newton, N).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front bg-royal text-white shadow-md">
+                  <span class="text-[11px] uppercase tracking-wider text-cream font-bold mb-2">Biology • Form 4</span>
+                  <p class="font-bold text-lg">What is Mitosis?</p>
+                  <span class="text-xs text-blue-200 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Tap to reveal</span>
+                </div>
+                <div class="flip-card-back bg-lavender text-navy shadow-md">
+                  <p class="font-bold text-sm mb-1">Cell Division</p>
+                  <p class="text-xs font-medium">Division of a parent cell into 2 genetically identical daughter cells for growth & repair.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front bg-cream border-2 border-amber-200 text-navy shadow-md">
+                  <span class="text-[11px] uppercase tracking-wider text-royal font-bold mb-2">Mathematics • Form 3</span>
+                  <p class="font-bold text-lg">Pythagoras' Theorem</p>
+                  <span class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Tap to reveal</span>
+                </div>
+                <div class="flip-card-back bg-navy text-gold shadow-md">
+                  <p class="font-extrabold text-2xl mb-1">a² + b² = c²</p>
+                  <p class="text-xs text-white">Applies to right-angled triangles where c is the hypotenuse.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front bg-blush/40 border border-blush text-navy shadow-md">
+                  <span class="text-[11px] uppercase tracking-wider text-navy font-bold mb-2">MUET • STPM</span>
+                  <p class="font-bold text-lg">Cohesive Devices</p>
+                  <span class="text-xs text-slate-700 mt-3"><i class="fa-solid fa-rotate mr-1"></i> Tap to reveal</span>
+                </div>
+                <div class="flip-card-back bg-royal text-white shadow-md">
+                  <p class="font-bold text-sm mb-1">Linking Words</p>
+                  <p class="text-xs text-blue-100">Furthermore, however, consequently, in contrast — used to connect ideas smoothly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes Cards + Editable Weekly Study Planner -->
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-4">
+            <h3 class="font-display font-bold text-xl text-navy"><i class="fa-solid fa-file-pdf text-rose-500 mr-2"></i>Sample Digital Notes & Practice Sheets</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl border border-slate-200 hover:border-royal transition flex flex-col justify-between bg-slate-50">
+                <div>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-royal/10 text-royal">Primary • Math</span>
+                  <h4 class="font-bold text-navy mt-2">Fractions & Decimals Workbook</h4>
+                  <p class="text-xs text-slate-600 mt-1">15 practice questions with step-by-step worked solutions.</p>
+                </div>
+                <button onclick="showToast('Demo Preview', 'Sample PDF preview for Fractions & Decimals Workbook.', 'info')" class="mt-4 text-xs font-bold text-royal hover:underline text-left">
+                  <i class="fa-solid fa-eye mr-1"></i> Preview Demo PDF
+                </button>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 hover:border-royal transition flex flex-col justify-between bg-slate-50">
+                <div>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">SPM • Bahasa Melayu</span>
+                  <h4 class="font-bold text-navy mt-2">Karangan Berformat Guide</h4>
+                  <p class="text-xs text-slate-600 mt-1">Templates and high-scoring vocabulary for SPM Paper 1.</p>
+                </div>
+                <button onclick="showToast('Demo Preview', 'Sample PDF preview for Karangan Berformat Guide.', 'info')" class="mt-4 text-xs font-bold text-royal hover:underline text-left">
+                  <i class="fa-solid fa-eye mr-1"></i> Preview Demo PDF
+                </button>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 hover:border-royal transition flex flex-col justify-between bg-slate-50">
+                <div>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">SPM • Chemistry</span>
+                  <h4 class="font-bold text-navy mt-2">Periodic Table Quick Sheet</h4>
+                  <p class="text-xs text-slate-600 mt-1">Key group trends, reactivity, and colour summary.</p>
+                </div>
+                <button onclick="showToast('Demo Preview', 'Sample PDF preview for Periodic Table Quick Sheet.', 'info')" class="mt-4 text-xs font-bold text-royal hover:underline text-left">
+                  <i class="fa-solid fa-eye mr-1"></i> Preview Demo PDF
+                </button>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 hover:border-royal transition flex flex-col justify-between bg-slate-50">
+                <div>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-lavender/50 text-navy">STPM • MUET</span>
+                  <h4 class="font-bold text-navy mt-2">Speaking Task A & B Prompts</h4>
+                  <p class="text-xs text-slate-600 mt-1">20 sample discussion topics with Band 5 sentence starters.</p>
+                </div>
+                <button onclick="showToast('Demo Preview', 'Sample PDF preview for MUET Speaking Prompts.', 'info')" class="mt-4 text-xs font-bold text-royal hover:underline text-left">
+                  <i class="fa-solid fa-eye mr-1"></i> Preview Demo PDF
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Weekly Study Planner -->
+          <div class="lg:col-span-5 bg-cream rounded-3xl p-6 border border-amber-200/80">
+            <h3 class="font-display font-bold text-xl text-navy mb-1"><i class="fa-solid fa-calendar-week text-royal mr-2"></i>Editable Study Planner</h3>
+            <p class="text-xs text-slate-600 mb-4">Add your own study tasks for this week.</p>
+            <form onsubmit="addPlannerTask(event)" class="flex gap-2 mb-4">
+              <input id="planner-day" type="text" value="Mon" class="w-16 px-2.5 py-2 rounded-xl border border-amber-200 text-xs font-bold bg-white" />
+              <input id="planner-input" type="text" placeholder="e.g. Revise Chapter 3 Algebra..." class="flex-1 px-3 py-2 rounded-xl border border-amber-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-royal" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-navy text-gold text-xs font-bold hover:bg-royal transition">Add</button>
+            </form>
+            <ul id="planner-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TESTIMONIALS, FAQ & CONTACT -->
+    <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Testimonials -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold/25 text-navy text-xs font-bold uppercase tracking-wider mb-2">Demonstration Testimonials</span>
+          <h2 class="font-display font-extrabold text-3xl text-navy">Loved by Students & Parents</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70">
+            <div class="text-gold text-sm mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-sm text-slate-600 italic">"My daughter used to struggle with Form 3 Mathematics, but after 2 months of live Google Meet sessions with EduBuddy, her confidence skyrocketed."</p>
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <p class="font-bold text-sm text-navy">Puan Halimah Yusof</p>
+              <p class="text-xs text-slate-500">Parent • Johor Bahru (Sample Review)</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70">
+            <div class="text-gold text-sm mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-sm text-slate-600 italic">"The interactive notes and flashcard revision hub made preparing for SPM Physics and Chemistry so much easier to manage alongside school."</p>
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <p class="font-bold text-sm text-navy">Tan Wei Ming</p>
+              <p class="text-xs text-slate-500">Form 5 Student • Skudai (Sample Review)</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70">
+            <div class="text-gold text-sm mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+            <p class="text-sm text-slate-600 italic">"Having the Parent Portal to check attendance and weekly tutor comments gives us complete peace of mind every week."</p>
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <p class="font-bold text-sm text-navy">Encik Rajendran</p>
+              <p class="text-xs text-slate-500">Parent • Pasir Gudang (Sample Review)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ & Contact Grid -->
+        <div id="contact" class="grid lg:grid-cols-12 gap-10 scroll-mt-24">
+          <!-- FAQ Accordion -->
+          <div class="lg:col-span-6">
+            <h3 class="font-display font-bold text-2xl text-navy mb-5">Frequently Asked Questions</h3>
+            <div id="faq-list" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80">
+            <h3 class="font-display font-bold text-2xl text-navy mb-2">Get in Touch</h3>
+            <p class="text-sm text-slate-600 mb-6">
+              <i class="fa-solid fa-envelope text-royal mr-1.5"></i> edubuddy@gmail.com &nbsp;•&nbsp;
+              <i class="fa-solid fa-location-dot text-royal mr-1.5"></i> Johor, Malaysia
+            </p>
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-navy mb-1">Full Name</label>
+                  <input required type="text" placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-navy mb-1">Email Address</label>
+                  <input required type="email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-navy mb-1">Inquiry Topic</label>
+                <select class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-royal">
+                  <option>General Inquiry</option>
+                  <option>Free 30-Minute Trial Class</option>
+                  <option>Package & Pricing Question</option>
+                  <option>Become an EduBuddy Tutor</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-navy mb-1">Message</label>
+                <textarea required rows="4" placeholder="How can we help you today?" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-navy text-gold font-bold hover:bg-royal hover:text-white transition shadow">
+                Send Message <i class="fa-solid fa-paper-plane ml-1.5"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-white pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-display font-extrabold text-2xl">Edu<span class="text-gold">Buddy</span></span>
+          <p class="text-xs text-lavender font-medium mt-1">Knowledge Is Our Power.</p>
+          <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+            Affordable and flexible online tutoring based in Johor, Malaysia (Est. 2023). Targeting nationwide expansion by 2027.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-gold text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="#about" class="hover:text-gold transition">About Us & Timeline</a></li>
+            <li><a href="#tutors" class="hover:text-gold transition">Our 8 Tutors</a></li>
+            <li><a href="#subjects" class="hover:text-gold transition">Subjects & Levels</a></li>
+            <li><a href="#packages" class="hover:text-gold transition">Pricing & Packages</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-gold text-sm uppercase tracking-wider mb-3">Portals</h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><button onclick="switchPortalAndScroll('student')" class="hover:text-gold transition">Student Portal</button></li>
+            <li><button onclick="switchPortalAndScroll('parent')" class="hover:text-gold transition">Parent Portal</button></li>
+            <li><button onclick="switchPortalAndScroll('tutor')" class="hover:text-gold transition">Tutor Workspace</button></li>
+            <li><button onclick="switchPortalAndScroll('admin')" class="hover:text-gold transition">Admin Dashboard</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-gold text-sm uppercase tracking-wider mb-3">Contact & Socials</h4>
+          <p class="text-sm text-slate-300"><i class="fa-solid fa-envelope text-gold mr-2"></i> edubuddy@gmail.com</p>
+          <p class="text-sm text-slate-300 mt-2"><i class="fa-solid fa-location-dot text-gold mr-2"></i> Johor, Malaysia</p>
+          <div class="flex gap-3 mt-4">
+            <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#contact" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#contact" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <p>&copy; 2023–2026 EduBuddy Malaysia. Dream It. Learn It. Achieve It.</p>
+        <p>Academic Demonstration Platform — All profiles, bookings, and pricing are simulated.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TUTOR PROFILE MODAL -->
+  <div id="tutor-modal" class="fixed inset-0 z-[90] hidden bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeTutorModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-navy">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="tutor-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (SIGN IN / REGISTER) -->
+  <div id="auth-modal" class="fixed inset-0 z-[90] hidden bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-navy">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="text-center mb-5">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-2">Front-End Demo Interaction</span>
+        <h3 id="auth-modal-title" class="font-display font-bold text-2xl text-navy">Sign In to EduBuddy</h3>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="auth-name-field" class="hidden">
+          <label class="block text-xs font-bold text-navy mb-1">Full Name</label>
+          <input type="text" placeholder="e.g. Aina Sofea" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Email Address</label>
+          <input required type="email" placeholder="student@edubuddy.demo" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Password</label>
+          <input required type="password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal" />
+        </div>
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-navy text-gold font-bold hover:bg-royal hover:text-white transition">
+          Sign In (Demo)
+        </button>
+      </form>
+      <p class="text-xs text-center text-slate-500 mt-4">
+        This modal simulates authentication for presentation purposes. No real account is created.
+      </p>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script>
+    // ==========================================
+    // 1. DATA STORES
+    // ==========================================
+    const TIMELINE_DATA = [
+      { year: '2020', title: 'Inspiration', desc: 'Inspired by the rapid shift to online learning during COVID-19 and the need for accessible digital tutoring.' },
+      { year: '2021–2022', title: 'Planning & Concept', desc: 'Business concept development, curriculum mapping, and platform feature planning.' },
+      { year: '2023', title: 'Founded in Johor', desc: 'EduBuddy officially established in Johor, Malaysia with initial small-group online classes.' },
+      { year: '2024', title: 'Directory & Booking', desc: 'Interactive tutor directory and streamlined online booking system introduced.' },
+      { year: '2025', title: 'Portals & Passport', desc: 'Student progress reports, Learning Passport, and dedicated Parent Portal launched.' },
+      { year: '2026', title: 'Expanded Roster', desc: 'Tutor roster expands across Primary, Secondary, SPM, and STPM/MUET subjects.' },
+      { year: '2027', title: 'Nationwide Vision', desc: 'Proposed nationwide online expansion serving students in every Malaysian state.' },
+    ];
+
+    const TUTORS_DATA = [
+      {
+        id: 1,
+        role: 'Primary School General Tutor',
+        name: 'Cikgu Nurul Aina',
+        qualification: 'B.Ed. (Hons) Primary Education',
+        experience: '6 years',
+        subjects: ['Bahasa Melayu', 'English', 'Mathematics', 'Science', 'General'],
+        levels: ['Primary'],
+        approach: 'Fun, visual storytelling and confidence-building mini games for Year 1–6 learners.',
+        img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 2,
+        role: 'Bahasa Melayu Tutor',
+        name: 'Cikgu Muhammad Hafiz',
+        qualification: 'B.A. (Hons) Malay Studies',
+        experience: '8 years',
+        subjects: ['Bahasa Melayu'],
+        levels: ['Primary', 'Lower Secondary', 'Upper Secondary'],
+        approach: 'Structured karangan frameworks, tatabahasa mastery, and exam-scoring techniques.',
+        img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 3,
+        role: 'English Language Tutor',
+        name: 'Ms. Priya Nair',
+        qualification: 'M.A. TESL',
+        experience: '7 years',
+        subjects: ['English'],
+        levels: ['Primary', 'Lower Secondary', 'Upper Secondary'],
+        approach: 'Interactive speaking, active reading comprehension, and clear essay organisation.',
+        img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 4,
+        role: 'Primary Mathematics & Science Tutor',
+        name: 'Mr. Darren Tan',
+        qualification: 'B.Sc. (Hons) Applied Science',
+        experience: '5 years',
+        subjects: ['Mathematics', 'Science'],
+        levels: ['Primary'],
+        approach: 'Step-by-step problem solving with real-life science demonstrations.',
+        img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 5,
+        role: 'Lower Secondary Mathematics Tutor',
+        name: 'Cikgu Farah Nabila',
+        qualification: 'B.Sc. (Hons) Mathematics Education',
+        experience: '6 years',
+        subjects: ['Mathematics'],
+        levels: ['Lower Secondary'],
+        approach: 'Visual algebra breakdowns, past-paper drills, and error-analysis coaching.',
+        img: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 6,
+        role: 'Science & Biology Tutor',
+        name: 'Dr. Kavitha Raman',
+        qualification: 'Ph.D. Molecular Biology',
+        experience: '9 years',
+        subjects: ['Science', 'Biology'],
+        levels: ['Lower Secondary', 'Upper Secondary'],
+        approach: 'Concept-mapping diagrams and structured SPM keyword answering techniques.',
+        img: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 7,
+        role: 'Physics & Chemistry Tutor',
+        name: 'Ir. Daniel Lim',
+        qualification: 'B.Eng. (Hons) Chemical Engineering',
+        experience: '7 years',
+        subjects: ['Physics', 'Chemistry'],
+        levels: ['Upper Secondary'],
+        approach: 'First-principles understanding paired with practical formula & lab equation mastery.',
+        img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 8,
+        role: 'STPM & MUET Tutor',
+        name: 'En. Amirul Hakim',
+        qualification: 'M.Ed. English Language Studies',
+        experience: '10 years',
+        subjects: ['English', 'Bahasa Melayu', 'General'],
+        levels: ['STPM'],
+        approach: 'Academic writing precision, critical thinking debates, and Band 5+ MUET coaching.',
+        img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&q=80'
+      }
+    ];
+
+    const SUBJECTS_BY_LEVEL = {
+      'Primary': ['Bahasa Melayu', 'English', 'Mathematics', 'Science'],
+      'Lower Secondary': ['Bahasa Melayu', 'English', 'Mathematics', 'Science', 'History', 'Geography', 'Asas Sains Komputer'],
+      'Upper Secondary': ['Bahasa Melayu', 'English', 'Mathematics', 'Additional Mathematics', 'Biology', 'Chemistry', 'Physics', 'History', 'Geography', 'Prinsip Perakaunan', 'Perniagaan', 'Ekonomi', 'Sains Komputer', 'Sains Sukan'],
+      'STPM / Form 6': ['Mathematics (M and T)', 'Biology', 'Chemistry', 'Physics', 'Accounting', 'Economics', 'Business Studies', 'Pengajian Am', 'Geography', 'History', 'Bahasa Melayu', 'MUET']
+    };
+
+    const FAQ_DATA = [
+      { q: 'Which online platform is used for EduBuddy classes?', a: 'Our primary platform is Google Meet. Zoom is available as an agreed alternative if requested by the student or tutor.' },
+      { q: 'Can I book a free trial class first?', a: 'Yes! New students can book a free 30-minute trial class through Step 3 of our interactive booking wizard.' },
+      { q: 'How do parents monitor their child’s progress?', a: 'Parents get access to the Parent Portal to view upcoming schedules, attendance records, tutor feedback, and progress charts.' },
+      { q: 'Are the prices and tutor profiles real?', a: 'No — this website is an academic demonstration platform. All tutor profiles, bookings, and pricing are simulated demo data.' }
+    ];
+
+    // ==========================================
+    // 2. TOAST NOTIFICATION HELPER
+    // ==========================================
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = type === 'success' ? 'border-emerald-400 bg-white' : type === 'warning' ? 'border-amber-400 bg-white' : 'border-royal bg-white';
+      const icon = type === 'success' ? 'fa-circle-check text-emerald-500' : type === 'warning' ? 'fa-triangle-exclamation text-amber-500' : 'fa-circle-info text-royal';
+      const el = document.createElement('div');
+      el.className = `toast-enter pointer-events-auto border-l-4 ${colors} rounded-xl shadow-xl p-4 flex items-start gap-3 text-navy`;
+      el.innerHTML = `
+        <i class="fa-solid ${icon} text-lg mt-0.5"></i>
+        <div class="flex-1">
+          <p class="font-bold text-sm">${title}</p>
+          <p class="text-xs text-slate-600 mt-0.5">${message}</p>
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 4000);
+    }
+
+    // ==========================================
+    // 3. MOBILE MENU & AUTH MODALS
+    // ==========================================
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    function openAuthModal(mode) {
+      const modal = document.getElementById('auth-modal');
+      const title = document.getElementById('auth-modal-title');
+      const nameField = document.getElementById('auth-name-field');
+      const btn = document.getElementById('auth-submit-btn');
+      if (mode === 'register') {
+        title.textContent = 'Create EduBuddy Account';
+        nameField.classList.remove('hidden');
+        btn.textContent = 'Register (Demo)';
+      } else {
+        title.textContent = 'Sign In to EduBuddy';
+        nameField.classList.add('hidden');
+        btn.textContent = 'Sign In (Demo)';
+      }
+      modal.classList.remove('hidden');
+    }
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      closeAuthModal();
+      showToast('Demo Authentication', 'Signed in successfully (front-end simulation).', 'success');
+    }
+
+    // ==========================================
+    // 4. TIMELINE RENDERING
+    // ==========================================
+    let activeTimelineIndex = 2; // Default 2023
+    function renderTimeline() {
+      const btnWrap = document.getElementById('timeline-buttons');
+      const detailWrap = document.getElementById('timeline-detail');
+      btnWrap.innerHTML = TIMELINE_DATA.map((item, idx) => `
+        <button onclick="activeTimelineIndex=${idx};renderTimeline();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${idx === activeTimelineIndex ? 'bg-navy text-gold shadow-md' : 'bg-white text-navy border border-amber-200 hover:bg-amber-50'}">
+          ${item.year}
+        </button>
+      `).join('');
+      const current = TIMELINE_DATA[activeTimelineIndex];
+      detailWrap.innerHTML = `
+        <div class="w-16 h-16 rounded-2xl bg-royal text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 text-center px-2">
+          ${current.year}
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-xl text-navy">${current.title}</h4>
+          <p class="text-sm text-slate-600 mt-1">${current.desc}</p>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 5. TUTORS DIRECTORY & MODAL
+    // ==========================================
+    function renderTutors() {
+      const search = document.getElementById('tutor-search').value.toLowerCase();
+      const subj = document.getElementById('tutor-subject-filter').value;
+      const lvl = document.getElementById('tutor-level-filter').value;
+      const grid = document.getElementById('tutors-grid');
+      const empty = document.getElementById('tutors-empty');
+
+      const filtered = TUTORS_DATA.filter(t => {
+        const matchSearch = t.name.toLowerCase().includes(search) || t.role.toLowerCase().includes(search) || t.subjects.some(s => s.toLowerCase().includes(search));
+        const matchSubj = subj === 'all' || t.subjects.includes(subj);
+        const matchLvl = lvl === 'all' || t.levels.includes(lvl);
+        return matchSearch && matchSubj && matchLvl;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(t => `
+        <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-soft transition flex flex-col">
+          <div class="relative h-52 bg-slate-200 overflow-hidden">
+            <img src="${t.img}" alt="${t.name}" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/400x400/10153f/f4c735?text=${encodeURIComponent(t.name)}'" />
+            <span class="absolute top-3 left-3 bg-navy/90 text-gold text-[10px] font-bold px-2.5 py-1 rounded-full">${t.experience} exp</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-[11px] font-bold text-royal uppercase tracking-wide">${t.role}</p>
+            <h3 class="font-display font-bold text-lg text-navy mt-0.5">${t.name}</h3>
+            <p class="text-xs text-slate-500 mt-1">${t.qualification}</p>
+            <div class="flex flex-wrap gap-1.5 mt-3 mb-4">
+              ${t.subjects.slice(0, 3).map(s => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cream text-navy border border-amber-200">${s}</span>`).join('')}
+            </div>
+            <div class="mt-auto grid grid-cols-2 gap-2">
+              <button onclick="openTutorModal(${t.id})" class="py-2 rounded-xl border border-slate-300 text-xs font-bold text-navy hover:bg-slate-50 transition">View Profile</button>
+              <button onclick="chooseTutorAndScroll('${t.name}')" class="py-2 rounded-xl bg-royal text-white text-xs font-bold hover:bg-navy transition">Choose Tutor</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    ['tutor-search', 'tutor-subject-filter', 'tutor-level-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTutors);
+      document.getElementById(id).addEventListener('change', renderTutors);
+    });
+
+    function openTutorModal(id) {
+      const t = TUTORS_DATA.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('tutor-modal-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+          <img src="${t.img}" alt="${t.name}" class="w-28 h-28 rounded-2xl object-cover object-top shadow" />
+          <div>
+            <span class="text-xs font-bold text-royal uppercase">${t.role}</span>
+            <h3 class="font-display font-extrabold text-2xl text-navy">${t.name}</h3>
+            <p class="text-sm text-slate-600">${t.qualification} • ${t.experience} experience</p>
+            <p class="text-xs text-slate-500 mt-1">Levels: ${t.levels.join(', ')}</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-5 border-t border-slate-100 space-y-3">
+          <div>
+            <h4 class="font-bold text-sm text-navy">Subjects Taught</h4>
+            <p class="text-sm text-slate-600">${t.subjects.join(', ')}</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-navy">Teaching Approach</h4>
+            <p class="text-sm text-slate-600">${t.approach}</p>
+          </div>
+          <button onclick="closeTutorModal(); chooseTutorAndScroll('${t.name}');" class="w-full mt-3 py-3 rounded-xl bg-gold text-navy font-bold hover:bg-amber-300 transition">
+            Choose ${t.name} in Booking System
+          </button>
+        </div>
+      `;
+      document.getElementById('tutor-modal').classList.remove('hidden');
+    }
+    function closeTutorModal() {
+      document.getElementById('tutor-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 6. SUBJECTS TABS
+    // ==========================================
+    let currentSubjectLevel = 'Primary';
+    function renderSubjects() {
+      document.querySelectorAll('.subject-tab').forEach(btn => {
+        if (btn.dataset.level === currentSubjectLevel) {
+          btn.className = 'subject-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-navy text-gold shadow-md transition';
+        } else {
+          btn.className = 'subject-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-navy hover:bg-slate-200 transition';
+        }
+      });
+      const list = SUBJECTS_BY_LEVEL[currentSubjectLevel] || [];
+      document.getElementById('subjects-grid').innerHTML = list.map(sub => `
+        <button onclick="selectSubjectAndScroll('${currentSubjectLevel}', '${sub}')" class="p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-cream hover:border-gold text-left transition group flex items-center justify-between">
+          <div>
+            <span class="font-bold text-sm text-navy group-hover:text-royal block">${sub}</span>
+            <span class="text-[11px] text-slate-500">${currentSubjectLevel}</span>
+          </div>
+          <i class="fa-solid fa-arrow-right text-xs text-slate-400 group-hover:text-royal"></i>
+        </button>
+      `).join('');
+    }
+    document.querySelectorAll('.subject-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSubjectLevel = btn.dataset.level;
+        renderSubjects();
+      });
+    });
+
+    // ==========================================
+    // 7. 9-STEP INTERACTIVE BOOKING WIZARD
+    // ==========================================
+    let bookingStep = 1;
+    const bookingState = {
+      level: 'Upper Secondary (Form 4–5)',
+      subject: 'Mathematics',
+      format: 'Free 30-minute trial class for new students',
+      tutor: 'Cikgu Farah Nabila',
+      package: 'Standard',
+      datetime: '2027-01-05 at 8:00 PM',
+      studentName: '',
+      parentName: '',
+      phone: '',
+      email: ''
+    };
+
+    function selectPackageAndScroll(pkg) {
+      bookingState.package = pkg;
+      bookingStep = 5;
+      renderBookingWizard();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast('Package Selected', `${pkg} package pre-selected in the booking wizard.`, 'info');
+    }
+    function chooseTutorAndScroll(tutorName) {
+      bookingState.tutor = tutorName;
+      bookingStep = 4;
+      renderBookingWizard();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast('Tutor Selected', `${tutorName} pre-selected in the booking wizard.`, 'info');
+    }
+    function selectSubjectAndScroll(level, subject) {
+      const mapped = level === 'Primary' ? 'Primary (Year 1–6)' : level === 'Lower Secondary' ? 'Lower Secondary (Form 1–3)' : level === 'Upper Secondary' ? 'Upper Secondary (Form 4–5)' : 'STPM / Form 6';
+      bookingState.level = mapped;
+      bookingState.subject = subject;
+      bookingStep = 2;
+      renderBookingWizard();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast('Subject Selected', `${subject} (${level}) pre-selected in the booking wizard.`, 'info');
+    }
+
+    function changeBookingStep(delta) {
+      if (bookingStep === 7 && delta === 1) {
+        const sName = document.getElementById('bk-student')?.value.trim();
+        const email = document.getElementById('bk-email')?.value.trim();
+        if (!sName || !email) {
+          showToast('Required Fields', 'Please enter student name and email before proceeding.', 'warning');
+          return;
+        }
+        bookingState.studentName = sName;
+        bookingState.parentName = document.getElementById('bk-parent')?.value.trim() || '-';
+        bookingState.phone = document.getElementById('bk-phone')?.value.trim() || '-';
+        bookingState.email = email;
+      }
+      bookingStep = Math.max(1, Math.min(9, bookingStep + delta));
+      renderBookingWizard();
+    }
+
+    function renderBookingWizard() {
+      const stepper = document.getElementById('booking-stepper');
+      stepper.innerHTML = Array.from({ length: 9 }, (_, i) => i + 1).map(n => `
+        <button onclick="bookingStep=${n};renderBookingWizard();" class="shrink-0 w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center transition ${n === bookingStep ? 'bg-navy text-gold ring-4 ring-gold/30' : n < bookingStep ? 'bg-royal text-white' : 'bg-slate-100 text-slate-500'}">
+          ${n}
+        </button>
+      `).join('');
+
+      document.getElementById('booking-step-label').textContent = `Step ${bookingStep} of 9`;
+      document.getElementById('booking-prev').disabled = bookingStep === 1;
+      document.getElementById('booking-next').innerHTML = bookingStep === 8 ? 'Confirm Demo Booking <i class="fa-solid fa-check ml-1.5"></i>' : bookingStep === 9 ? 'Start Over' : 'Next <i class="fa-solid fa-arrow-right ml-1.5"></i>';
+      document.getElementById('booking-next').onclick = () => {
+        if (bookingStep === 9) { bookingStep = 1; renderBookingWizard(); }
+        else { changeBookingStep(1); }
+      };
+
+      const content = document.getElementById('booking-step-content');
+      if (bookingStep === 1) {
+        const levels = ['Primary (Year 1–6)', 'Lower Secondary (Form 1–3)', 'Upper Secondary (Form 4–5)', 'STPM / Form 6'];
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">1. Select Education Level</h3>
+          <div class="grid sm:grid-cols-2 gap-3">${levels.map(l => `
+            <button onclick="bookingState.level='${l}';renderBookingWizard();" class="p-4 rounded-2xl border-2 text-left font-bold text-sm transition ${bookingState.level === l ? 'border-royal bg-royal/5 text-royal' : 'border-slate-200 hover:border-slate-300'}">${l}</button>
+          `).join('')}</div>`;
+      } else if (bookingStep === 2) {
+        const key = bookingState.level.startsWith('Primary') ? 'Primary' : bookingState.level.startsWith('Lower') ? 'Lower Secondary' : bookingState.level.startsWith('Upper') ? 'Upper Secondary' : 'STPM / Form 6';
+        const subs = SUBJECTS_BY_LEVEL[key];
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">2. Select Subject <span class="text-xs font-normal text-slate-500">(${key})</span></h3>
+          <div class="flex flex-wrap gap-2">${subs.map(s => `
+            <button onclick="bookingState.subject='${s}';renderBookingWizard();" class="px-4 py-2.5 rounded-xl border-2 text-xs font-bold transition ${bookingState.subject === s ? 'border-royal bg-royal text-white' : 'border-slate-200 hover:border-slate-300'}">${s}</button>
+          `).join('')}</div>`;
+      } else if (bookingStep === 3) {
+        const formats = ['One-to-one tutoring', 'Small-group tutoring (3–5 students)', 'Online revision classes', 'Free 30-minute trial class for new students'];
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">3. Select Class Format</h3>
+          <div class="grid sm:grid-cols-2 gap-3">${formats.map(f => `
+            <button onclick="bookingState.format='${f}';renderBookingWizard();" class="p-4 rounded-2xl border-2 text-left font-semibold text-sm transition ${bookingState.format === f ? 'border-royal bg-royal/5 text-royal' : 'border-slate-200 hover:border-slate-300'}">${f}</button>
+          `).join('')}</div>`;
+      } else if (bookingStep === 4) {
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">4. Choose Preferred Tutor</h3>
+          <div class="grid sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1">${TUTORS_DATA.map(t => `
+            <button onclick="bookingState.tutor='${t.name}';renderBookingWizard();" class="p-3 rounded-xl border-2 text-left text-xs transition ${bookingState.tutor === t.name ? 'border-royal bg-royal/5' : 'border-slate-200'}">
+              <span class="font-bold text-navy block">${t.name}</span>
+              <span class="text-slate-500">${t.role}</span>
+            </button>
+          `).join('')}</div>`;
+      } else if (bookingStep === 5) {
+        const pkgs = [{ n: 'Basic', p: 'RM 180/mo' }, { n: 'Standard', p: 'RM 320/mo (Recommended)' }, { n: 'Premium', p: 'RM 520/mo' }];
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">5. Select Package</h3>
+          <div class="grid sm:grid-cols-3 gap-3">${pkgs.map(pk => `
+            <button onclick="bookingState.package='${pk.n}';renderBookingWizard();" class="p-4 rounded-2xl border-2 text-left transition ${bookingState.package === pk.n ? 'border-royal bg-royal/5' : 'border-slate-200'}">
+              <span class="font-bold text-navy block">${pk.n}</span>
+              <span class="text-xs text-slate-600">${pk.p}</span>
+            </button>
+          `).join('')}</div>`;
+      } else if (bookingStep === 6) {
+        const slots = ['2027-01-05 at 8:00 PM', '2027-01-06 at 4:30 PM', '2027-01-08 at 8:30 PM', '2027-01-09 at 10:00 AM'];
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">6. Choose Available Date & Time</h3>
+          <div class="grid sm:grid-cols-2 gap-3">${slots.map(sl => `
+            <button onclick="bookingState.datetime='${sl}';renderBookingWizard();" class="p-4 rounded-2xl border-2 text-left font-semibold text-sm transition ${bookingState.datetime === sl ? 'border-royal bg-royal/5 text-royal' : 'border-slate-200'}"><i class="fa-regular fa-clock mr-2"></i>${sl}</button>
+          `).join('')}</div>`;
+      } else if (bookingStep === 7) {
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">7. Student & Parent/Guardian Details</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="bk-student" value="${bookingState.studentName}" placeholder="Student Full Name *" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input id="bk-parent" value="${bookingState.parentName}" placeholder="Parent/Guardian Name" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input id="bk-phone" value="${bookingState.phone}" placeholder="Phone Number" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input id="bk-email" type="email" value="${bookingState.email}" placeholder="Email Address *" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>`;
+      } else if (bookingStep === 8) {
+        content.innerHTML = `<h3 class="font-bold text-lg text-navy mb-4">8. Review Booking Information</h3>
+          <div class="bg-slate-50 rounded-2xl p-5 text-sm space-y-2 border border-slate-200">
+            <p><strong>Level & Subject:</strong> ${bookingState.level} — ${bookingState.subject}</p>
+            <p><strong>Format:</strong> ${bookingState.format}</p>
+            <p><strong>Tutor:</strong> ${bookingState.tutor}</p>
+            <p><strong>Package:</strong> ${bookingState.package}</p>
+            <p><strong>Slot:</strong> ${bookingState.datetime} (Google Meet)</p>
+            <p><strong>Student:</strong> ${bookingState.studentName || 'Demo Student'} (${bookingState.email || 'demo@edubuddy.my'})</p>
+          </div>`;
+      } else {
+        const ref = 'EB-2026-' + Math.floor(1000 + Math.random() * 9000);
+        content.innerHTML = `<div class="text-center py-6">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-3"><i class="fa-solid fa-circle-check"></i></div>
+          <h3 class="font-display font-extrabold text-2xl text-navy">Demo Booking Confirmed!</h3>
+          <p class="text-sm text-slate-600 mt-1">Reference Number: <strong class="text-royal font-mono">${ref}</strong></p>
+          <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2 mt-4 max-w-md mx-auto">
+            This is a simulated confirmation for academic demonstration. No real payment or calendar booking was made.
+          </p>
+        </div>`;
+      }
+    }
+
+    // ==========================================
+    // 8. INTERACTIVE PORTALS SUITE
+    // ==========================================
+    let currentPortal = 'student';
+    const studentChecklist = [
+      { text: 'Complete Algebra Worksheet #4', done: true },
+      { text: 'Review Biology Cell Division Flashcards', done: true },
+      { text: 'Submit BM Karangan Draft', done: false },
+      { text: 'Watch Physics Newton Laws Recap', done: false }
+    ];
+    const tutorAttendance = [
+      { name: 'Aina Sofea (Form 4)', status: 'Present' },
+      { name: 'Tan Wei Ming (Form 5)', status: 'Present' },
+      { name: 'Danish Hakim (Form 3)', status: 'Pending' }
+    ];
+    const adminBookings = [
+      { ref: 'EB-2026-4012', student: 'Aina Sofea', subject: 'Biology', status: 'Pending' },
+      { ref: 'EB-2026-4015', student: 'Tan Wei Ming', subject: 'Physics', status: 'Approved' },
+      { ref: 'EB-2026-4019', student: 'Siti Aisyah', subject: 'MUET', status: 'Pending' }
+    ];
+
+    function switchPortalAndScroll(portal) {
+      currentPortal = portal;
+      renderPortal();
+      document.getElementById('portals').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderPortal() {
+      document.querySelectorAll('.portal-tab').forEach(btn => {
+        if (btn.dataset.portal === currentPortal) {
+          btn.className = 'portal-tab px-5 py-3 rounded-xl font-bold text-sm bg-navy text-gold shadow flex items-center gap-2 transition';
+        } else {
+          btn.className = 'portal-tab px-5 py-3 rounded-xl font-semibold text-sm bg-white text-navy border border-slate-200 hover:bg-cream flex items-center gap-2 transition';
+        }
+      });
+
+      const view = document.getElementById('portal-view');
+      if (currentPortal === 'student') {
+        const doneCount = studentChecklist.filter(c => c.done).length;
+        const pct = Math.round((doneCount / studentChecklist.length) * 100);
+        view.innerHTML = `
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="space-y-4">
+              <div class="p-5 rounded-2xl bg-navy text-white">
+                <p class="text-xs text-gold font-bold uppercase">Student Profile</p>
+                <h4 class="font-display font-bold text-xl mt-1">Aina Sofea</h4>
+                <p class="text-xs text-slate-300">Form 4 • Science Stream • Learning Passport: Gold</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-cream border border-amber-200">
+                <h5 class="font-bold text-sm text-navy mb-2">Upcoming Class</h5>
+                <p class="text-sm font-semibold text-royal">Biology (Google Meet)</p>
+                <p class="text-xs text-slate-600">Tuesday, 8:00 PM • Dr. Kavitha Raman</p>
+              </div>
+            </div>
+            <div class="lg:col-span-2 space-y-5">
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between items-center mb-2">
+                  <h5 class="font-bold text-navy">Interactive Revision Checklist</h5>
+                  <span class="text-xs font-bold text-royal">${pct}% Complete</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-4">
+                  <div class="h-full bg-royal transition-all" style="width:${pct}%"></div>
+                </div>
+                <div class="space-y-2">
+                  ${studentChecklist.map((item, i) => `
+                    <label class="flex items-center gap-3 text-sm cursor-pointer p-2 rounded-xl hover:bg-white">
+                      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="studentChecklist[${i}].done=this.checked;renderPortal();" class="w-4 h-4 accent-royal" />
+                      <span class="${item.done ? 'line-through text-slate-400' : 'text-navy'}">${item.text}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (currentPortal === 'parent') {
+        view.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-cream border border-amber-200">
+              <h4 class="font-bold text-navy text-lg mb-2">Parent Profile & Linked Student</h4>
+              <p class="text-sm text-slate-700"><strong>Parent:</strong> Puan Halimah Yusof</p>
+              <p class="text-sm text-slate-700"><strong>Child:</strong> Aina Sofea (Form 4)</p>
+              <p class="text-sm text-slate-700 mt-3"><strong>Attendance Rate:</strong> <span class="text-emerald-600 font-bold">96% (24/25 lessons)</span></p>
+              <div class="mt-4 p-4 rounded-xl bg-white border border-amber-100">
+                <p class="text-xs font-bold text-royal uppercase">Latest Tutor Feedback</p>
+                <p class="text-xs text-slate-600 mt-1">"Aina shows strong curiosity in Biology cell division and actively participates during live discussions."</p>
+              </div>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-navy text-lg mb-4">Subject Progress Overview</h4>
+              <div class="space-y-3 text-xs font-semibold">
+                <div><div class="flex justify-between mb-1"><span>Biology</span><span>86%</span></div><div class="h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-royal rounded-full" style="width:86%"></div></div></div>
+                <div><div class="flex justify-between mb-1"><span>Mathematics</span><span>78%</span></div><div class="h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-gold rounded-full" style="width:78%"></div></div></div>
+                <div><div class="flex justify-between mb-1"><span>Bahasa Melayu</span><span>82%</span></div><div class="h-2.5 bg-slate-200 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:82%"></div></div></div>
+              </div>
+            </div>
+          </div>`;
+      } else if (currentPortal === 'tutor') {
+        view.innerHTML = `
+          <div>
+            <h4 class="font-bold text-navy text-lg mb-3">Interactive Attendance Management</h4>
+            <p class="text-xs text-slate-500 mb-4">Click a student’s status badge to toggle between Present, Absent, and Pending.</p>
+            <div class="space-y-3">
+              ${tutorAttendance.map((s, i) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                  <span class="font-semibold text-sm text-navy">${s.name}</span>
+                  <button onclick="const next={Present:'Absent',Absent:'Pending',Pending:'Present'}[tutorAttendance[${i}].status]; tutorAttendance[${i}].status=next; renderPortal();" class="px-4 py-1.5 rounded-full text-xs font-bold ${s.status==='Present'?'bg-emerald-100 text-emerald-700':s.status==='Absent'?'bg-rose-100 text-rose-700':'bg-amber-100 text-amber-800'}">
+                    ${s.status}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else {
+        view.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-4 rounded-2xl bg-navy text-white"><p class="text-xs text-slate-300">Total Students</p><p class="font-display font-extrabold text-2xl text-gold mt-1">142</p></div>
+              <div class="p-4 rounded-2xl bg-royal text-white"><p class="text-xs text-blue-100">Active Tutors</p><p class="font-display font-extrabold text-2xl mt-1">8</p></div>
+              <div class="p-4 rounded-2xl bg-cream border border-amber-200"><p class="text-xs text-slate-600">Total Bookings</p><p class="font-display font-extrabold text-2xl text-navy mt-1">68</p></div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><p class="text-xs text-slate-600">Sample Revenue</p><p class="font-display font-extrabold text-2xl text-emerald-600 mt-1">RM 24.8k</p></div>
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200">
+                  <tr><th class="p-3">Ref</th><th class="p-3">Student</th><th class="p-3">Subject</th><th class="p-3">Status</th><th class="p-3 text-right">Actions</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${adminBookings.map((b, i) => `
+                    <tr>
+                      <td class="p-3 font-mono text-xs">${b.ref}</td>
+                      <td class="p-3 font-semibold">${b.student}</td>
+                      <td class="p-3">${b.subject}</td>
+                      <td class="p-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${b.status==='Approved'?'bg-emerald-100 text-emerald-700':b.status==='Cancelled'?'bg-rose-100 text-rose-700':'bg-amber-100 text-amber-800'}">${b.status}</span></td>
+                      <td class="p-3 text-right space-x-1">
+                        <button onclick="adminBookings[${i}].status='Approved';renderPortal();" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white text-xs font-bold">Approve</button>
+                        <button onclick="adminBookings[${i}].status='Cancelled';renderPortal();" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">Cancel</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+    }
+    document.querySelectorAll('.portal-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPortal = btn.dataset.portal;
+        renderPortal();
+      });
+    });
+
+    // ==========================================
+    // 9. STUDY PLANNER & FAQ & CONTACT
+    // ==========================================
+    const plannerTasks = [
+      { day: 'Mon', text: 'Complete Algebra practice set' },
+      { day: 'Wed', text: 'Revise Biology Chapter 2 notes' },
+      { day: 'Fri', text: 'Practice MUET Speaking prompts' }
+    ];
+    function renderPlanner() {
+      document.getElementById('planner-list').innerHTML = plannerTasks.map((t, i) => `
+        <li class="bg-white rounded-xl px-3 py-2 border border-amber-100 flex items-center justify-between text-xs">
+          <span><strong class="text-royal mr-1.5">${t.day}:</strong>${t.text}</span>
+          <button onclick="plannerTasks.splice(${i},1);renderPlanner();" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-trash"></i></button>
+        </li>
+      `).join('');
+    }
+    function addPlannerTask(e) {
+      e.preventDefault();
+      const day = document.getElementById('planner-day').value.trim() || 'Day';
+      const text = document.getElementById('planner-input').value.trim();
+      if (!text) return;
+      plannerTasks.push({ day, text });
+      document.getElementById('planner-input').value = '';
+      renderPlanner();
+      showToast('Task Added', `Added "${text}" to ${day}.`, 'success');
+    }
+
+    function renderFAQ() {
+      document.getElementById('faq-list').innerHTML = FAQ_DATA.map((f, i) => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button onclick="document.getElementById('faq-a-${i}').classList.toggle('hidden')" class="w-full px-5 py-4 text-left font-bold text-sm text-navy flex justify-between items-center">
+            <span>${f.q}</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+          </button>
+          <div id="faq-a-${i}" class="hidden px-5 pb-4 text-sm text-slate-600">${f.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message Sent!', 'Thank you for contacting EduBuddy. This is a demo confirmation.', 'success');
+    }
+
+    // Initialize everything on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTimeline();
+      renderTutors();
+      renderSubjects();
+      renderBookingWizard();
+      renderPortal();
+      renderPlanner();
+      renderFAQ();
+    });
+  </script>
+</body>
+</html>
